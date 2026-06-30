@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
-mongoose.connect()
-const user = require("./user");
+//mongoose.connect("mongodb+srv://neeraj2004sh_db_user:ZJF2SYhcMzxTLVoh@cluster1.p4ksvd6.mongodb.net/")
+const user = require("./routes/user");
 const Schema = mongoose.Schema;
 const ObjectId = mongoose.Types.ObjectId;
 
