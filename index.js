@@ -1,20 +1,9 @@
 const express = require("express");
+const {userRouter} = require("./routes/user")
+const {courseRouter} = require("./routes/course")
 const app = express();
 
-app.post("/user/signup",(req,res)=>{
-
-});
-app.post("/user/signin",(req,res)=>{
-
-});
-app.get("/user/purchases",(req,res)=>{
-
-});
-app.post("/course/purchase",(req,res)=>{
-
-});
-app.get("/courses",(req,res)=>{
-
-});
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/course", courseRouter);
 
 app.listen(3000);
