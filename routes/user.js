@@ -1,7 +1,8 @@
 const {Router} = require("express");
-const { userModel } = require("../db");
+const { userModel, purchaseModel, courseModel } = require("../db");
 const jwt = require("jsonwebtoken")
-const {JWT_SECRET} = require("../config")
+const {JWT_SECRET} = require("../config");
+const { usermiddleware } = require("../middleware/user");
 const userRouter = Router()
 
 userRouter.post("/signup",async(req,res)=>{
@@ -41,9 +42,18 @@ userRouter.post("/signin",async(req,res)=>{
     }
 });
 
-userRouter.get("/course",(req,res)=>{
+userRouter.get("/purchases",usermiddleware, async(req,res)=>{
+    const userId = req.userId;
+    const purchases = await purchaseModel.find({
+        userId
+    })
+
+    const courseData = await courseModel.find({
+        _id : {$in: purchases.map(x => x.courseId)}
+    })
     res.json({
-        message: "signin purchase"
+        purchases,
+        courseData
     })
 })
 

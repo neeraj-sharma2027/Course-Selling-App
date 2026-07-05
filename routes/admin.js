@@ -49,7 +49,11 @@ adminRouter.post("/course",adminmiddleware,async(req,res)=>{
 
     const {title, description, imageUrl, price} = req.body;
     const course = await courseModel.create({
-        title,description,imageUrl,price,creatorId: adminId
+        title,
+        description,
+        imageUrl,
+        price,
+        creatorId: adminId
     })
     res.json({
         message: "signup endpoint",
@@ -57,15 +61,35 @@ adminRouter.post("/course",adminmiddleware,async(req,res)=>{
     })
 });
 
-adminRouter.put("/preview",(req,res)=>{
+adminRouter.put("/course",adminmiddleware, async(req,res)=>{ // edit the course
+    const adminId = req.userId;
+
+    const {title, description, imageUrl, price,courseId} = req.body;
+    const course = await courseModel.updateOne({
+        _id: courseId,
+        creatorId: adminId
+    },{
+        title,
+        description,
+        imageUrl,
+        price,
+    })
     res.json({
-        message: "signup endpoint"
+        message: "course updated",
+        courseId: course.id
     })
 });
 
-adminRouter.get("/preview",(req,res)=>{
+adminRouter.get("/course/bulk",adminmiddleware, async(req,res)=>{ // get the course
+    const adminId = req.userId;
+
+    const {title, description, imageUrl, price,courseId} = req.body;
+    const courses = await courseModel.find({
+        creatorId: adminId
+    })
     res.json({
-        message: "signup endpoint"
+        message: "course updated",
+        courses
     })
 });
 
