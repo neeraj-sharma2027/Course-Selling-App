@@ -1,23 +1,18 @@
 const {Router} = require("express");
 const { userModel } = require("../db");
 const jwt = require("jsonwebtoken")
-const JWT_SECRET = "neerajbeingalone"
+const {JWT_SECRET} = require("../config")
 const userRouter = Router()
 
 userRouter.post("/signup",async(req,res)=>{
     const {email,password,firstName,lastname} = req.body;
-    try{
-        await userModel.create({
-            email:email,
-            password: password,
-            firstName: firstName,
-            lastname:lastname
-        })
-    }catch(e){
-        res.json({
-            e:e
-        })
-    }
+    //put inside try catch and add zod validation
+    await userModel.create({
+        email:email,
+        password: password,
+        firstName: firstName,
+        lastname:lastname
+    })
     res.json({
         message : "signup endpoint"
     })
